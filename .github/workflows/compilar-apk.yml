@@ -16,6 +16,8 @@ jobs:
           mkdir -p proyecto
           unzip -q KINA_SOURCE_ANDROID_2_0.zip -d proyecto
           test -f proyecto/settings.gradle
+      - name: Aplicar mejoras de Kina Mobile 3.0
+        run: python3 tools/upgrade_v3.py
       - name: Corregir metodo de botones Android en codigo Java
         run: |
           sed -i 's/setTextAllCaps(false)/setAllCaps(false)/g' proyecto/app/src/main/java/bo/kina/mobile/MainActivity.java
