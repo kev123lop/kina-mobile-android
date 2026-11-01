@@ -24,7 +24,7 @@ patch(gradle, 'versionCode 3', 'versionCode 4')
 patch(gradle, "versionName '3.0'", "versionName '4.0'")
 patch(main, 'KINA ✦ MOBILE 3.0', 'KINA ✦ MOBILE 4.0')
 patch(main, 'Soy Kina Mobile 3.0.', 'Soy Kina Mobile 4.0.')
-patch(main, 'Ajustes de Kina Mobile 3.0', 'Ajustes de Kina Mobile 4.0')
+patch(main, 'Ajustes de Kina Mobile 2.0', 'Ajustes de Kina Mobile 4.0')
 patch(brain, 'Kina Mobile 3.0', 'Kina Mobile 4.0')
 
 # El diseño evita que el boton del microfono tape el estado visual.
