@@ -16,6 +16,10 @@ jobs:
           mkdir -p proyecto
           unzip -q KINA_SOURCE_ANDROID_2_0.zip -d proyecto
           test -f proyecto/settings.gradle
+      - name: Corregir metodo de botones Android en codigo Java
+        run: |
+          sed -i 's/setTextAllCaps(false)/setAllCaps(false)/g' proyecto/app/src/main/java/bo/kina/mobile/MainActivity.java
+          ! grep -q 'setTextAllCaps' proyecto/app/src/main/java/bo/kina/mobile/MainActivity.java
       - name: Java 17
         uses: actions/setup-java@v4
         with:
