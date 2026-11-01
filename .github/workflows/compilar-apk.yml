@@ -7,7 +7,7 @@ jobs:
   generar_apk:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     steps:
       - name: Descargar el ZIP del repositorio
         uses: actions/checkout@v4
@@ -50,7 +50,22 @@ jobs:
       - name: Adjuntar el APK
         uses: actions/upload-artifact@v4
         with:
-          name: KINA-MOBILE-2-APK
+          name: KINA-MOBILE-3-APK
           path: proyecto/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publicar APK directo en GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          APK="proyecto/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          cp "$APK" KinaMobile-3.0.apk
+          if gh release view v3.0.0 >/dev/null 2>&1; then
+            gh release upload v3.0.0 KinaMobile-3.0.apk --clobber
+          else
+            gh release create v3.0.0 KinaMobile-3.0.apk --target "$GITHUB_SHA" --title "Kina Mobile 3.0" --notes "APK Android de Kina Mobile 3.0 con microfono flotante, avatar y configuracion de voz. Compilacion de prueba: requiere instalar desde el celular."
+          fi
+          gh release view v3.0.0 --json assets,url
