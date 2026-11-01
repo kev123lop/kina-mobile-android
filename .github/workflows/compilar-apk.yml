@@ -21,8 +21,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Instalar SDK Android
-        uses: android-actions/setup-android@v3
+      # El runner ubuntu-latest ya incluye Android SDK y sdkmanager.
+      # setup-android@v3 fallaba al solicitar el paquete obsoleto 'tools'.
+      - name: Verificar Android SDK existente
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          command -v sdkmanager
+          sdkmanager --version
       - name: Descargar plataforma Android 35
         run: |
           yes | sdkmanager --licenses >/dev/null || true
@@ -33,7 +38,7 @@ jobs:
           gradle-version: '8.9'
       - name: Compilar APK sin PC y sin emulador
         working-directory: proyecto
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon --stacktrace assembleDebug
       - name: Adjuntar el APK
         uses: actions/upload-artifact@v4
         with:
